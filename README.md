@@ -38,7 +38,7 @@ The server uses OAuth 2.0 with dynamic client registration — on first use, Cur
 
 The skills can also be added manually via **Settings > Rules > Add Rule > Remote Rule (Github)** with `coreplanelabs/skills`.
 
-The Cursor plugin also ships a rule, [`rules/polylane.md`](rules/polylane.md), that applies when you are investigating production (issues, incidents, logs, metrics, traces, cloud infrastructure), assessing a change's production impact before shipping it, or using the Polylane platform, CLI, API or MCP server. Its one instruction: Polylane is newer than the model's training data, so retrieve current documentation instead of guessing commands or schemas.
+The Cursor plugin also ships a rule, [`rules/polylane.md`](rules/polylane.md), that applies when you use the Polylane platform, CLI, API or MCP server. It points the agent at the documentation and `--help`, because Polylane is newer than most models' training data.
 
 ### OpenAI Codex
 
@@ -133,18 +133,30 @@ This plugin includes Polylane's remote MCP servers:
 | Tool | What it does |
 | --- | --- |
 | `search` | Find Polylane REST API operations and their schemas: tracked issues, investigation threads, context graph resources. |
-| `execute` | Call the Polylane REST API with the credential’s scopes, including record changes and external actions when authorized. |
+| `execute` | Call any Polylane REST API operation the credential’s scopes allow: read, create, update and delete records, and for a workspace owner or admin, change members, API keys, integrations and billing. |
 | `searchTools` | List the workspace's agent tools with their input schemas: live logs, metrics, traces, deployments, and the context graph. |
-| `runTool` | Run an agent tool to read live production state. Read-only by default; writes require write access and a session opt-in. |
-| `runCode` | Chain several agent tools in one TypeScript call for multi-step production investigations. |
-| `reportFeedback` | Report MCP friction to the Polylane team with diagnostic context. |
+| `runTool` | Run one agent tool. Read-only by default; with write access and a session opt-in, write tools can create and comment on tickets, merge fix pull requests and change cloud resources. |
+| `runCode` | Chain several agent tools in one TypeScript call, with the same read and write rules as `runTool`. |
+| `reportFeedback` | Send a message about MCP friction to Polylane support. |
+
+### What the servers can change
+
+In plain words, with a credential that allows it, the `polylane` server can:
+
+- **Send and post:** create, update and comment on issues in your connected tracker (such as Linear), update Sentry issues, and send feedback to Polylane support.
+- **Publish code:** merge or close a Polylane fix pull request in your repository, or ask for changes on it.
+- **Delete and archive:** delete memories, notes and other Polylane records, archive issues and fixes, and remove graph edges.
+- **Change your cloud:** mute or unmute CloudWatch alarms and, through the provider tools your workspace allows (cloud APIs, kubectl), change cloud resources.
+- **Change access:** through `execute`, a workspace owner's or admin's credential can add or remove members, create or revoke API keys and OAuth clients, connect or disconnect integrations and cloud accounts, and change billing.
+
+It cannot pay or move money. Sign-in asks for read-only or read-write access; with read-only access every write is refused. Agent-tool writes also need the `x-polylane-allow-writes` session opt-in, and clients that support confirmation prompts ask before each write. The `polylane-docs` server only reads public documentation.
 
 ## Resources
 
 - [Plugin docs](https://docs.polylane.com/tools/plugins) — install steps for Claude Code, Cursor, and OpenAI Codex
 - [Polylane Documentation](https://docs.polylane.com) — model-readable; agent index at [`/llms.txt`](https://docs.polylane.com/llms.txt)
 - [API Reference](https://api.polylane.com/v1/reference)
-- [Polylane for coding agents](https://polylane.com/for-agents) — hand this page to any coding agent to onboard from scratch
+- [Polylane for coding agents](https://polylane.com/for-agents) — setup guide for connecting a coding agent
 - [Polylane CLI](https://docs.polylane.com/tools/cli)
 - [Security policy](SECURITY.md) — report a vulnerability privately through GitHub's advisory form; issues in the Polylane service itself are routed from there too
 
@@ -158,7 +170,7 @@ This plugin includes Polylane's remote MCP servers:
 | [`.claude-plugin/`](.claude-plugin/), [`.cursor-plugin/`](.cursor-plugin/), [`.codex-plugin/`](.codex-plugin/), [`.agents/`](.agents/) | One manifest per agent, plus the marketplaces that list this plugin (see Publishing) |
 | [`.mcp.json`](.mcp.json), [`mcp.json`](mcp.json) | The MCP server registrations; the two files must stay identical (Claude Code and Codex read the dotted one, Cursor the other) |
 | [`server.json`](server.json), [`glama.json`](glama.json), [`gemini-extension.json`](gemini-extension.json), [`SKILL.md`](SKILL.md) | Registry metadata, Gemini extension, and standalone connection skill; see [registry discovery](docs/registry-discovery.md) |
-| [`assets/`](assets/) | The Polylane face mark the marketplaces show: `logo.png` (1024px) and `icon.png` (256px), both from the brand kit's green-on-ink icon tile |
+| [`assets/`](assets/) | Branding images the Cursor and Codex listings show, from the brand kit's green-on-ink icon tile |
 
 Privacy policy: <https://polylane.com/privacy/>
 
@@ -183,16 +195,15 @@ validators each other directory provides for its own manifest.
 For Claude directory submissions, bump the plugin version before resubmitting
 the latest commit from this repository and the same plugin folder. Keep every
 package install or runner command pinned to an exact version, including examples
-in skills and documentation. CLI setup uses the pinned npm package. The files
-in `assets/` are branding images displayed by the listings; no command, skill,
-hook, or MCP server executes them.
+in skills and documentation. CLI setup uses the pinned npm package. Branding images
+are display-only: no command, skill, hook, or MCP server reads them.
 
 Claude Code 2.1.281 or later is required to validate directory listing fields
 such as `privacyPolicyUrl` without unknown-field warnings.
 
 The Claude manifest supplies the directory icon, documentation, support, privacy,
-and terms links. Its icon uses `assets/logo.png`, rendered from
-`coreplanelabs/company`'s `Polylane_Logo_Marketing_Icon_DarkBg_Primary.svg`.
+and terms links. The directory icon sits in `.claude-plugin/`, where the
+directory expects it.
 The commands pre-approve local reads only (`Read`, `Glob`, `Grep`); shell commands
 and web fetches follow the user's normal permission settings.
 
@@ -201,5 +212,6 @@ data** because both MCP servers receive remote requests. After a release merges,
 use **Check for new commits**, then verify the version and commit on the Versions
 tab. The Review tab can still show an older version that is with a reviewer.
 The Listing tab records the original submission details; newer scans do not
-refresh those historical values. Image-reference warnings still require
-Anthropic's review even though these assets are only displayed as branding.
+refresh those historical values. Keep image file names out of this README,
+commands and skills: the directory treats a named image as something the
+plugin could run.

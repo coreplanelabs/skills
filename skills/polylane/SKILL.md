@@ -1,15 +1,15 @@
 ---
 name: polylane
-description: Investigate production and assess production impact with the Polylane platform. Use when debugging anything live — a production issue, outage, error spike, latency regression, or failing deploy; root-causing from logs, metrics, traces, or alerts; answering "what broke", "what changed", or "is prod affected"; exploring cloud infrastructure, services, or dependency topology; and for on-call triage, postmortems, rollbacks, and remediation. Also use BEFORE making or shipping any code or infrastructure change, to check its blast radius against what is actually running. Covers the full platform — context graph (clouds, integrations, topology, repositories, memories), detection (issues, change intelligence, advisories), investigation (threads, feed, escalations), and remediation (autofix) — plus connecting a stack and querying it. Retrieve from Polylane docs — never guess commands or schemas.
+description: Investigate production issues and check a change's production impact with Polylane. Use when the user asks to work with Polylane or with a workspace connected to it — a production issue, outage, error spike, latency regression, or failing deploy; logs, metrics, traces, or alerts; what changed; cloud infrastructure, services, and their dependencies; or the blast radius of a change they plan to ship. Covers connecting a stack, the context graph, detection, investigation, and fixes. Requires a Polylane account and workspace.
 ---
 
 # Polylane Platform
 
 Polylane is an agent-powered production operations platform: it builds a live context graph of your stack, detects problems from telemetry, investigates them with agents, and remediates through reversible operations and reviewed pull requests.
 
-This file carries process and conventions — no catalogs, schemas, or limits, which all have live sources. **Retrieve before you cite.**
+This file carries process and conventions — no catalogs, schemas, or limits. Look those up in the reference sources below rather than citing them from memory.
 
-## Retrieval Sources
+## Reference Sources
 
 | Source | How to retrieve | Use for |
 |--------|----------------|---------|
@@ -54,7 +54,7 @@ How things connect (per-provider flags: `polylane integration connect --help` / 
 - **Most observability tools and clouds** — an API token.
 - **Any MCP server** — connectable as an integration; its tools become available to agents.
 
-**Verify, don't assume:** `integration list`, `cloud list`, then `service list` — resources appearing means the first sync worked. For fully agent-driven onboarding from nothing (account → workspace → API key → MCP → clouds), follow <https://polylane.com/for-agents>.
+**Verify, don't assume:** `integration list`, `cloud list`, then `service list` — resources appearing means the first sync worked. For onboarding from nothing (account → workspace → MCP → clouds), use the plugin's `/polylane:onboard` command.
 
 ## Investigating with Polylane
 
@@ -72,7 +72,7 @@ Done when there's a root cause or an evidence-backed leading hypothesis, recorde
 
 ## Checking Production Impact Before a Change
 
-Before editing or shipping code that touches a live system, use the graph to see what you're about to affect:
+When the user asks what a change will affect before they ship it, use the graph:
 
 1. **Map the change to production** — which resources does this code serve? `service find "<name>"`, or the repository's `deploys_to` edges (`repo show`, `tools run findNodes`).
 2. **Blast radius** — `service graph <id> --direction inbound`: everything that depends on what you're changing.
@@ -87,8 +87,7 @@ Before editing or shipping code that touches a live system, use the graph to see
 ├─ Terminal / scripts / CI → polylane CLI (see polylane-cli skill)
 ├─ Coding agent → platform MCP or CLI; wire both with `polylane setup`
 ├─ Programmatic → REST API (api.polylane.com/v1)
-├─ No account yet → `polylane auth signup`, or hand any coding agent
-│  https://polylane.com/for-agents to onboard from scratch
+├─ No account yet → `polylane auth signup`, or the `/polylane:onboard` command
 └─ Humans → console.polylane.com (every API object carries a _html_url deep link)
 ```
 
@@ -115,7 +114,9 @@ async () => {
 }
 ```
 
-**Write gating:** writes require the `agent_tools:write` scope **and** the `x-polylane-allow-writes: true` header; a safety model screens every write regardless, and clients supporting elicitation get an approval prompt. An OAuth session can span workspaces — pass `workspaceId` (id or slug) per call; an API key is bound to one workspace — omit it.
+**What it can change:** `execute` calls any REST operation the credential's scopes allow, so it can create, update, and delete Polylane records and, for a workspace owner or admin, change members, API keys, integrations, and billing. Agent tools run through `runTool` / `runCode` can create and comment on tickets in connected trackers, update Sentry issues, merge fix pull requests, and change connected cloud resources. `reportFeedback` sends text to Polylane support. Make a change only when the user asks for it.
+
+**Write gating:** agent-tool writes require the `agent_tools:write` scope **and** the `x-polylane-allow-writes: true` header; a safety model screens every write regardless, and clients supporting elicitation get an approval prompt. An OAuth session can span workspaces — pass `workspaceId` (id or slug) per call; an API key is bound to one workspace — omit it.
 
 ## Conventions the Lookups Don't Confess
 

@@ -16,7 +16,6 @@ When this command is invoked:
 
 1. Load the `polylane-cli` skill bundled with this plugin — especially its Prerequisites and Onboarding workflow sections
 2. For per-type connect flags, run `polylane integration connect --help` / `polylane cloud connect --help` — they are authoritative
-3. For platform concepts, fetch https://docs.polylane.com/raw/getting-started.md
 
 ## Setup Steps
 

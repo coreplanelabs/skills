@@ -1,11 +1,11 @@
 ---
-description: Apply when investigating production — issues, incidents, logs, metrics, traces, cloud infrastructure — when assessing the production impact of a change before shipping it, or when using the Polylane platform, CLI (`polylane`), API, or MCP server. Polylane is newer than your training data — never guess commands or schemas; retrieve current documentation first.
+description: Apply when using the Polylane platform, CLI (`polylane`), API, or MCP server.
 alwaysApply: false
 ---
 
 # Polylane
 
-STOP. Polylane is newer than your training data: you have no reliable built-in knowledge of its commands or API operations — anything you "remember" is inferred from other tools. Never guess by analogy; retrieve current documentation before any Polylane task.
+Polylane is newer than most models' training data. Look up its commands and API operations in the documentation or `--help` below instead of inferring them from similar tools.
 
 ## Docs
 

@@ -1,6 +1,6 @@
 ---
 name: polylane-cli
-description: Drive Polylane from the terminal with the `polylane` CLI — investigate production issues, incidents, and alerts; search logs and query metrics; explore cloud resources, services, and dependency graphs; check what's deployed; search code; save memories; connect observability tools and cloud accounts; and drive threads with the Polylane agent. Use when the work happens in a shell or script, when the user asks for the CLI, or when the Polylane MCP tools are not connected — to debug prod, look up a service or resource, search the codebase, manage integrations, connect a cloud provider, or talk to the Polylane agent. Retrieve (`--help`, `polylane api describe`) — never guess commands or flags.
+description: Drive Polylane from the terminal with the `polylane` CLI — investigate production issues, incidents, and alerts; search logs and query metrics; explore cloud resources, services, and dependency graphs; check what's deployed; search code; save memories; connect observability tools and cloud accounts; and drive threads with the Polylane agent. Use when the user asks to use Polylane from a terminal or script, asks for the `polylane` CLI, or works with Polylane while its MCP tools are not connected.
 ---
 
 # Polylane CLI — Agent Skill Guide
@@ -107,7 +107,7 @@ polylane tools run <name> --params '{...}'
 polylane tools code 'async () => { return await tools.findNodes({ query: "api" }); }'
 ```
 
-Read-only by default; writes need a credential with the `agent_tools:write` scope plus `--write`.
+Read-only by default; writes need a credential with the `agent_tools:write` scope plus `--write`. Write tools can create and comment on tickets in connected trackers, merge fix pull requests, and change connected cloud resources; `polylane api call` can delete records and, with an owner or admin credential, change members, API keys, and integrations. Run them only when the user asks.
 
 ### Talking to the agent
 
