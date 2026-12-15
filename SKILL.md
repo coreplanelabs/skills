@@ -9,7 +9,7 @@ Polylane finds and investigates production issues and opens fixes as pull reques
 
 Before changing an agent's configuration, read the current [plugin documentation](https://docs.polylane.com/tools/plugins) and the target agent's MCP configuration instructions. Preserve its existing servers and permission settings.
 
-- **Product MCP:** `https://mcp.polylane.com/mcp`, using Streamable HTTP. It requires a Polylane account and workspace access through OAuth 2.0 or an API key. Use the agent's OAuth flow where available. For API keys, retrieve the current authentication instructions from [Polylane's agent setup guide](https://polylane.com/for-agents); keep credentials in the client's secret storage, outside committed files and chat output.
+- **Product MCP:** `https://mcp.polylane.com/mcp`, using Streamable HTTP. It requires a Polylane account and workspace access through OAuth 2.0 or an API key. Use the agent's OAuth flow where available. For API keys, see [API keys and OAuth](https://docs.polylane.com/administration/api-keys-and-oauth); keep credentials in the client's secret storage, outside committed files and chat output.
 - **Documentation MCP:** `https://docs.polylane.com/mcp`, with no authentication. It provides documentation, not access to production resources.
 - **Gemini CLI:** use `httpUrl` for Streamable HTTP. Its `url` field selects SSE. This repository's `gemini-extension.json` registers both servers.
 
