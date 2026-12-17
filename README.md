@@ -4,7 +4,7 @@ A cross-agent plugin and collection of Agent Skills for working with [Polylane](
 
 ## Installing
 
-These skills work with any agent that supports the Agent Skills standard, including Claude Code, Cursor, OpenAI Codex, OpenCode, and Pi.
+These skills work with any agent that supports the Agent Skills standard, including Claude Code, Cursor, OpenAI Codex, Google Antigravity, OpenCode, and Pi.
 
 ### Claude Code
 
@@ -53,6 +53,16 @@ Restart the desktop app and start a new task so Codex loads the plugin's skills
 and MCP servers. The Codex package manifest is at
 `.codex-plugin/plugin.json`; the repository marketplace is at
 `.agents/plugins/marketplace.json`.
+
+### Google Antigravity
+
+Install directly from this repository using the Antigravity CLI:
+
+```bash
+agy plugin install https://github.com/coreplanelabs/skills
+```
+
+Once listed in the Antigravity Partner Marketplace (`antigravity-plugins-partners`), it can also be installed from the Marketplace UI or via `agy plugin install polylane@antigravity-plugins-partners`. The Antigravity manifest is at [`.antigravity-plugin/plugin.json`](.antigravity-plugin/plugin.json) and its MCP server config is at [`mcp_config.json`](mcp_config.json).
 
 ### OpenCode and Pi
 
@@ -166,20 +176,20 @@ It cannot pay or move money. Sign-in asks for read-only or read-write access; wi
 |------|---------------|
 | [`skills/`](skills/) | The two Agent Skills (`polylane`, `polylane-cli`), one folder each with its `SKILL.md` |
 | [`commands/`](commands/) | The two slash commands (`onboard`, `investigate`) as Markdown prompts |
-| [`rules/`](rules/) | The Cursor rule (`polylane.md`) that steers the agent to retrieve Polylane docs before acting |
-| [`.claude-plugin/`](.claude-plugin/), [`.cursor-plugin/`](.cursor-plugin/), [`.codex-plugin/`](.codex-plugin/), [`.agents/`](.agents/) | One manifest per agent, plus the marketplaces that list this plugin (see Publishing) |
-| [`.mcp.json`](.mcp.json), [`mcp.json`](mcp.json) | The MCP server registrations; the two files must stay identical (Claude Code and Codex read the dotted one, Cursor the other) |
+| [`rules/`](rules/) | The Cursor and Antigravity rule (`polylane.md`) that steers the agent to retrieve Polylane docs before acting |
+| [`.claude-plugin/`](.claude-plugin/), [`.cursor-plugin/`](.cursor-plugin/), [`.codex-plugin/`](.codex-plugin/), [`.antigravity-plugin/`](.antigravity-plugin/), [`.agents/`](.agents/) | One manifest per agent, plus the marketplaces that list this plugin (see Publishing) |
+| [`.mcp.json`](.mcp.json), [`mcp.json`](mcp.json), [`mcp_config.json`](mcp_config.json) | The MCP server registrations (Claude Code and Codex read `.mcp.json`, Cursor reads `mcp.json`, Antigravity reads `mcp_config.json`) |
 | [`server.json`](server.json), [`glama.json`](glama.json), [`gemini-extension.json`](gemini-extension.json), [`SKILL.md`](SKILL.md) | Registry metadata, Gemini extension, and standalone connection skill; see [registry discovery](docs/registry-discovery.md) |
-| [`assets/`](assets/) | Branding images the Cursor and Codex listings show, from the brand kit's green-on-ink icon tile |
+| [`assets/`](assets/) | Branding images the Cursor, Codex, and Antigravity listings show, from the brand kit's green-on-ink icon tile |
 
 Privacy policy: <https://polylane.com/privacy/>
 
 ## Publishing
 
-This repository contains the Polylane plugin manifests for three agent directories.
+This repository contains the Polylane plugin manifests for four agent directories.
 Each directory requires its own submission or listing process; files alone do not
 confirm publication. See [registry discovery and publishing](docs/registry-discovery.md)
-for the MCP Registry, Glama, Gemini CLI, and skills directories.
+for the MCP Registry, Glama, Gemini CLI, Google Antigravity, and skills directories.
 
 Each agent reads its own manifest:
 
@@ -188,8 +198,9 @@ Each agent reads its own manifest:
 | Claude Code | [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json) + [`marketplace.json`](.claude-plugin/marketplace.json) | Claude plugin directory |
 | Cursor | [`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json) | Cursor Marketplace |
 | OpenAI Codex | [`.codex-plugin/plugin.json`](.codex-plugin/plugin.json) + [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) | Codex plugin directory |
+| Google Antigravity | [`.antigravity-plugin/plugin.json`](.antigravity-plugin/plugin.json) + [`mcp_config.json`](mcp_config.json) | Antigravity Marketplace (`antigravity-plugins-partners`) |
 
-Before a pull request, run `claude plugin validate --strict .` and the
+Before a pull request, run `claude plugin validate --strict .`, `agy plugin validate .`, and the
 validators each other directory provides for its own manifest.
 
 For Claude directory submissions, bump the plugin version before resubmitting

@@ -32,6 +32,7 @@ or mandatory API-key header are embedded in the manifests.
 | [`server.json`](../server.json) | Metadata for the official MCP Registry's remote-server format | Authenticate as an authorized publisher for `coreplanelabs`, then publish and verify the registry entry. |
 | [`glama.json`](../glama.json) | Identifies the GitHub user authorized to claim the repository-associated Glama listing | Submit or locate the hosted-server listing, associate this repository, and complete Glama's **Claim ownership** flow. Confirm Glama accepts this client-configuration repository for the hosted service. |
 | [`gemini-extension.json`](../gemini-extension.json) | Makes the repository installable as a Gemini CLI extension with both MCP servers and the existing `skills/` directory | For gallery discovery, add the GitHub topic `gemini-cli-extension`, then wait for indexing and validation. |
+| [`.antigravity-plugin/plugin.json`](../.antigravity-plugin/plugin.json) + [`mcp_config.json`](../mcp_config.json) | Makes the repository installable as a Google Antigravity plugin with both MCP servers, `skills/`, and `rules/` | Validate with `agy plugin validate .`, test via `agy plugin install`, and submit through the Antigravity Marketplace partner intake form (`antigravity-plugins-partners`). |
 | [`SKILL.md`](../SKILL.md) | Standalone `polylane-connect` instructions for consumers that look at the repository root | No universal registry submission occurs. See the skills distribution notes below. |
 | Existing Claude, Cursor, and Codex manifests | Keep their existing plugin installation and marketplace formats | Each directory has its own submission and review process. See [Publishing](../README.md#publishing). |
 
@@ -86,6 +87,27 @@ file. Existing Markdown slash commands remain specific to Claude and Cursor.
 See the official [extension reference](https://geminicli.com/docs/extensions/reference/),
 [MCP configuration](https://geminicli.com/docs/tools/mcp-server/), and
 [gallery requirements](https://geminicli.com/docs/extensions/releasing/).
+
+## Google Antigravity
+
+After merge, users can install directly from GitHub:
+
+```bash
+agy plugin install https://github.com/coreplanelabs/skills
+```
+
+Antigravity loads `.antigravity-plugin/plugin.json` as the manifest, `mcp_config.json`
+for both Streamable HTTP MCP servers (`url`), `skills/` for the bundled skills, and
+`rules/` for plugin rules. OAuth 2.0 discovery with PKCE is handled automatically
+by Antigravity (using `https://antigravity.google/oauth-callback` for browser
+callbacks); the documentation server needs no sign-in.
+
+Before submitting for the public Antigravity Marketplace (`antigravity-plugins-partners`):
+
+1. Run `agy plugin validate .` and ensure zero errors (sibling-agent files `.mcp.json`, `mcp.json`, and `commands/` emit expected ignored-file warnings in this multi-provider repo).
+2. Test end-to-end installation and OAuth sign-in locally (`agy plugin install https://github.com/coreplanelabs/skills`).
+3. Submit the repository via the partner interest form linked from the official
+   [Antigravity Plugins documentation](https://antigravity.google/docs/plugins).
 
 ## Skills and other directories
 
