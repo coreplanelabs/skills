@@ -1,6 +1,7 @@
 ---
 description: Apply when using the Polylane platform, CLI (`polylane`), API, or MCP server.
 alwaysApply: false
+trigger: model_decision
 ---
 
 # Polylane

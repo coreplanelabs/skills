@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "polylane": {
+      "url": "https://mcp.polylane.com/mcp"
+    },
+    "polylane-docs": {
+      "url": "https://docs.polylane.com/mcp"
+    }
+  }
+}
