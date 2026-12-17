@@ -1,7 +1,7 @@
 {
   "name": "polylane",
   "displayName": "Polylane",
-  "version": "1.2.6",
+  "version": "1.2.7",
   "description": "Investigate production issues and assess change impact with Polylane: live logs, metrics, traces, deployments, and the cloud infrastructure context graph",
   "author": {
     "name": "Coreplane Labs",
