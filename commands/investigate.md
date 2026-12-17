@@ -1,41 +1,20 @@
 ---
-description: Investigate a production issue with Polylane — logs, metrics, dependency graph, code, and recent changes
+description: Investigate a production issue with Polylane — logs, metrics, dependencies, code, and recent changes
 argument-hint: "[issue-id or symptom description]"
-allowed-tools: [Read, Glob, Grep]
 ---
 
-# Investigate a Production Issue with Polylane
+# Investigate a production issue with Polylane
 
-## Arguments
+Use the `polylane` skill bundled with this plugin and the Polylane platform MCP server.
 
-The user invoked this command with: $ARGUMENTS
+The user's arguments name an issue or describe a symptom. If there are none, start from the workspace's active issues and ask which one to look at.
 
-## Instructions
+1. **Find the starting point.** Call `searchTools` to see the workspace's tools. If the arguments look like an issue id, read that issue and its timeline. Otherwise, find the resources that match the symptom.
+2. **Check what changed.** Look at deploys and infrastructure changes from the last 24 hours.
+3. **Look at the affected resource.** Read its recent error logs and its metrics over the last hour, and list what it depends on and what depends on it.
+4. **Read the code.** Search the connected repository for the failing path.
+5. **Go deeper only if needed.** Find a provider-specific query tool with `searchTools`.
 
-When this command is invoked:
+Use `runCode` to chain lookups and return only a short summary.
 
-1. Load the `polylane-cli` skill bundled with this plugin for CLI usage, agent flags, contracts, and gotchas
-2. For exact flags on any command, run `polylane <resource> <verb> --help` — it is authoritative
-
-## Preconditions
-
-```bash
-polylane auth whoami >/dev/null || polylane auth login   # auth status exits 0 even when signed out
-polylane auth status                         # confirm workspaceId is set; else polylane workspace list + workspace use <id>
-```
-
-Use `--output json --quiet --non-interactive` on every command so results are pipeable and nothing blocks on a prompt.
-
-## Investigation Steps
-
-1. **Anchor on the issue.** If $ARGUMENTS looks like an issue id, start with `polylane issue show <id>` and `polylane issue timeline <id>`. Otherwise, find candidates: `polylane issue list --active` and `polylane service find "<symptom>"`.
-2. **Check what changed.** Recent deploys and infra changes are the most common cause: `polylane feed list --category change --since 24h` and `polylane feed list --category release --since 24h`.
-3. **Drill into the affected service.** `polylane service logs <service-id> --since 1h --grep error` (add `--templates` for recurring patterns), `polylane service metrics <service-id> --since 1h`, and `polylane service graph <service-id> --direction both --depth 1` to see up/downstream dependencies.
-4. **Correlate with code.** `polylane repo find "<area>"`, then `polylane repo grep <repo-id> "<pattern>"` and `polylane repo read <repo-id> <path>` to inspect the suspect code path.
-5. **Go deeper with agent tools when the fixed commands aren't enough.** `polylane tools search "<capability>"`, then `polylane tools run <name> --params '{...}'` or chain several with `polylane tools code`.
-6. **Record as you go.** `polylane issue note <id> "<what you did>"`, `polylane issue milestone <id> "Mitigated"` at state changes, and `polylane memory save "<confirmed finding>"` for anything future investigations should know.
-7. **Escalate to the Polylane agent when useful.** `polylane thread ask "<focused question>" --context <ids>` — attach the relevant service/repo/cloud account ids so the agent starts with your context (issue ids are not a context type; name the issue in the prompt).
-
-## Wrap Up
-
-Summarize for the user: root cause (or leading hypothesis), evidence (logs/metrics/changes), what was recorded in Polylane, and the recommended next action (fix or rollback).
+Finish with: the root cause or the leading hypothesis, the evidence for it, and the recommended next step, such as a fix or a rollback. Ask before writing anything to Polylane, such as a note on the issue.

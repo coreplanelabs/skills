@@ -1,40 +1,17 @@
 ---
-description: Set up Polylane — account, workspace, integrations, and cloud accounts
-argument-hint: '[what to connect, e.g. "aws + datadog"]'
-allowed-tools: [Read, Glob, Grep]
+description: Get started with Polylane — sign in, pick a workspace, and check what is connected
+argument-hint: "[what to connect, e.g. AWS and Datadog]"
 ---
 
-# Onboard onto Polylane
+# Get started with Polylane
 
-## Arguments
+Use the `polylane` skill bundled with this plugin and the Polylane platform MCP server.
 
-The user invoked this command with: $ARGUMENTS
+1. **Sign in.** Call `searchTools` on the platform server. If the user is not signed in yet, Claude asks them to sign in through OAuth; let them finish, then try again.
+2. **Pick a workspace.** List the workspaces the user can reach. If there is more than one, ask which to use.
+3. **See what is connected.** List the workspace's connected clouds and tools, and the resources found so far. Resources in the graph mean the first sync worked.
+4. **Suggest what to connect next.** Compare what is connected with what the user asked for in their arguments and what their project uses. A useful order is one cloud and one observability tool first, then the code host, then chat.
+5. **Send them to the console to connect.** Connections are made in the Polylane console at https://console.polylane.com, which walks through each provider's sign-in or read-only role. The user enters sign-in details only on the provider's own pages, never in the chat.
+6. **Check again** once they say they are done, and report what is connected and what is still missing.
 
-## Instructions
-
-When this command is invoked:
-
-1. Load the `polylane-cli` skill bundled with this plugin — especially its Prerequisites and Onboarding workflow sections
-2. For per-type connect flags, run `polylane integration connect --help` / `polylane cloud connect --help` — they are authoritative
-
-## Setup Steps
-
-1. **Install the CLI** if missing (`polylane --version`):
-   ```bash
-   npm install -g @coreplane/polylane@0.2.54
-   ```
-2. **Authenticate.** `polylane auth login` (browser OAuth) — use `--no-browser` over SSH, or `auth signup --email <email>` for a new account (without `--password` a strong one is generated and shown once; a 6-digit code is emailed; finish non-interactively with `auth signup --email <email> --code <code>`). Verify with `polylane auth status`.
-3. **Workspace.** `polylane workspace list`; create one if needed: `polylane workspace create --name "<name>"` (becomes the default).
-4. **Discover what can be connected.** `polylane integration catalog` (`--category tool` / `--category cloud`). Match against $ARGUMENTS and what the user's project actually uses (check the repo for provider config files before recommending).
-5. **Connect integrations and clouds.** Each type has its own flags — check `polylane integration connect --help` / `polylane cloud connect --help` first. Browser flows print an install URL to stdout; in an interactive terminal they wait for the connection to appear (exit 1 on timeout, exit 0 if interrupted with Ctrl+C), and with `--output json`, `--non-interactive`, or no TTY they exit 0 as soon as the URL is printed; **confirm completion afterwards** with `integration list` / `cloud list`. Never echo API keys into the command history — prefer browser flows, or let the user paste keys interactively.
-6. **Wire up coding agents.** `polylane setup --agent claude` (and any others the user works in) installs the skill and MCP server locally.
-7. **Verify everything.**
-   ```bash
-   polylane integration list
-   polylane cloud list
-   polylane service list          # infra discovered from connected accounts
-   ```
-
-## Wrap Up
-
-Report what got connected, what was skipped (and why), and suggest the first investigation: `polylane issue list --active` or a thread — `polylane thread ask "give me an overview of my infrastructure"`.
+Suggest a first step to finish: look at active issues, or ask for an overview of the infrastructure.

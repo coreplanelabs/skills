@@ -1,8 +1,8 @@
 {
   "name": "polylane",
   "displayName": "Polylane",
-  "version": "1.2.5",
-  "description": "Investigate production issues and assess change impact with Polylane: live logs, metrics, traces, deployments, the cloud infrastructure context graph, and the polylane CLI",
+  "version": "1.2.6",
+  "description": "Investigate production issues and assess change impact with Polylane: live logs, metrics, traces, deployments, and the cloud infrastructure context graph",
   "author": {
     "name": "Coreplane Labs",
     "email": "support@polylane.com",
@@ -19,8 +19,7 @@
     "sre",
     "devops",
     "context-graph",
-    "mcp",
-    "cli"
+    "mcp"
   ],
   "privacyPolicyUrl": "https://polylane.com/privacy/",
   "icon": "./.claude-plugin/icon.png",

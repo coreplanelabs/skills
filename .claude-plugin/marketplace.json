@@ -1,5 +1,4 @@
 {
-  "$schema": "https://code.claude.com/schemas/marketplace.json",
   "name": "polylane",
   "description": "Polylane plugins for coding agents: production investigation and change impact",
   "owner": {
@@ -24,8 +23,7 @@
         "sre",
         "devops",
         "context-graph",
-        "mcp",
-        "cli"
+        "mcp"
       ]
     }
   ]
