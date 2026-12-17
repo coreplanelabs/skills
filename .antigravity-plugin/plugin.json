@@ -1,9 +1,8 @@
 {
   "name": "polylane",
   "displayName": "Polylane",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "description": "Investigate production issues and assess change impact with Polylane: live logs, metrics, traces, deployments, the cloud infrastructure context graph, and the polylane CLI.",
-  "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Set up Polylane for this project and connect the production stack.",
     "Investigate this production issue with Polylane and summarize the evidence.",

@@ -1,6 +1,6 @@
 {
   "name": "polylane",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "description": "Investigate production issues with Polylane using live telemetry, infrastructure context, and code.",
   "mcpServers": {
     "polylane": {

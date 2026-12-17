@@ -180,7 +180,6 @@ It cannot pay or move money. Sign-in asks for read-only or read-write access; wi
 | [`.claude-plugin/`](.claude-plugin/), [`.cursor-plugin/`](.cursor-plugin/), [`.codex-plugin/`](.codex-plugin/), [`.antigravity-plugin/`](.antigravity-plugin/), [`.agents/`](.agents/) | One manifest per agent, plus the marketplaces that list this plugin (see Publishing) |
 | [`.mcp.json`](.mcp.json), [`mcp.json`](mcp.json), [`mcp_config.json`](mcp_config.json) | The MCP server registrations (Claude Code and Codex read `.mcp.json`, Cursor reads `mcp.json`, Antigravity reads `mcp_config.json`) |
 | [`server.json`](server.json), [`glama.json`](glama.json), [`gemini-extension.json`](gemini-extension.json), [`SKILL.md`](SKILL.md) | Registry metadata, Gemini extension, and standalone connection skill; see [registry discovery](docs/registry-discovery.md) |
-| [`assets/`](assets/) | Branding images the Cursor, Codex, and Antigravity listings show, from the brand kit's green-on-ink icon tile |
 
 Privacy policy: <https://polylane.com/privacy/>
 
@@ -206,15 +205,13 @@ validators each other directory provides for its own manifest.
 For Claude directory submissions, bump the plugin version before resubmitting
 the latest commit from this repository and the same plugin folder. Keep every
 package install or runner command pinned to an exact version, including examples
-in skills and documentation. CLI setup uses the pinned npm package. Branding images
-are display-only: no command, skill, hook, or MCP server reads them.
+in skills and documentation. CLI setup uses the pinned npm package.
 
 Claude Code 2.1.281 or later is required to validate directory listing fields
 such as `privacyPolicyUrl` without unknown-field warnings.
 
-The Claude manifest supplies the directory icon, documentation, support, privacy,
-and terms links. The directory icon sits in `.claude-plugin/`, where the
-directory expects it.
+The Claude manifest supplies the listing's documentation, support, privacy, and
+terms links.
 The commands pre-approve local reads only (`Read`, `Glob`, `Grep`); shell commands
 and web fetches follow the user's normal permission settings.
 
@@ -223,6 +220,6 @@ data** because both MCP servers receive remote requests. After a release merges,
 use **Check for new commits**, then verify the version and commit on the Versions
 tab. The Review tab can still show an older version that is with a reviewer.
 The Listing tab records the original submission details; newer scans do not
-refresh those historical values. Keep image file names out of this README,
-commands and skills: the directory treats a named image as something the
-plugin could run.
+refresh those historical values. This branch is what the Claude plugin directory tracks. Do not add
+images or fonts to it, and do not name image files in any text file: the Claude
+directory refuses a new plugin that does either.

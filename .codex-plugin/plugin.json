@@ -1,6 +1,6 @@
 {
   "name": "polylane",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "description": "Investigate production and assess change impact with Polylane.",
   "author": {
     "name": "Coreplane Labs",
@@ -38,8 +38,6 @@
       "Investigate this production issue with Polylane and summarize the evidence.",
       "Check the production blast radius of this change with Polylane before I ship it."
     ],
-    "brandColor": "#15151A",
-    "composerIcon": "./assets/icon.png",
-    "logo": "./assets/logo.png"
+    "brandColor": "#15151A"
   }
 }
